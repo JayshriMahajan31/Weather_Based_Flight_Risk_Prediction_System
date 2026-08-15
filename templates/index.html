@@ -1,0 +1,160 @@
+<!--<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Based Flight Risk Prediction</title>
+</head>
+<body>
+
+    <h2>Weather Based Flight Risk Prediction System (MySQL)</h2>
+
+    <form action="/predict" method="POST">
+
+        <label>Temperature (°C):</label><br>
+        <input type="number" name="temperature" value="{{temperature}}" step="any" required><br><br>
+
+        <label>Wind Speed (km/h):</label><br>
+        <input type="number" name="wind_speed"  value="{{wind_speed}}" step="any" required><br><br>
+
+        <label>Visibility (km):</label><br>
+        <input type="number" name="visibility" value="{{visibility}}" step="any" required><br><br>
+
+        <label>Humidity (%):</label><br>
+        <input type="number" name="humidity"  value="{{humidity}}" step="any" required><br><br>
+
+        <button type="submit">Predict Risk</button>
+
+    </form>
+
+    {% if prediction %}
+        <h3>Prediction Result: {{ prediction }}</h3>
+    {% endif %}
+
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather Based Flight Risk Prediction</title>
+
+<style>
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* Aesthetic background */
+    background: linear-gradient(135deg,#667eea,#764ba2,#6dd5ed);
+}
+
+/* Glass card design */
+.container{
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding:35px;
+    width:370px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    color:white;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+.icon{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+/* Inputs */
+
+label{
+    font-weight:500;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    margin-top:5px;
+    margin-bottom:15px;
+    outline:none;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background: linear-gradient(90deg,#ff9a9e,#fad0c4);
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+/* Prediction box */
+
+.result{
+    margin-top:20px;
+    padding:12px;
+    background:rgba(255,255,255,0.2);
+    border-radius:8px;
+    text-align:center;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="icon">✈️</div>
+
+<h2>Weather Based Flight Risk Prediction</h2>
+
+<form action="/predict" method="POST">
+
+<label>Temperature (°C)</label>
+<input type="number" name="temperature" value="{{temperature}}" step="any" required>
+
+<label>Wind Speed (km/h)</label>
+<input type="number" name="wind_speed" value="{{wind_speed}}" step="any" required>
+
+<label>Visibility (km)</label>
+<input type="number" name="visibility" value="{{visibility}}" step="any" required>
+
+<label>Humidity (%)</label>
+<input type="number" name="humidity" value="{{humidity}}" step="any" required>
+
+<button type="submit">Predict Flight Risk</button>
+
+</form>
+
+{% if prediction %}
+<div class="result">
+🛩️ Prediction Result: {{ prediction }}
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
